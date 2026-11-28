@@ -10,6 +10,7 @@ import type {
 
 export type {
   Activity,
+  ActivityCategory,
   Booking,
   BudgetEstimate,
   CoupleProfile,

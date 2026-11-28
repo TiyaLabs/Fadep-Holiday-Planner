@@ -10,7 +10,7 @@ import {
   Wallet,
   Trash2,
   Plus,
-  Plane,
+  Bus,
   TrainFront,
   Ship,
   Car,
@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 const TRANSPORT_OPTIONS = [
-  { value: "Pesawat", label: "Pesawat", icon: Plane },
+  { value: "Bus", label: "Bus", icon: Bus },
   { value: "Kereta", label: "Kereta", icon: TrainFront },
   { value: "Kapal", label: "Kapal", icon: Ship },
   { value: "Mobil", label: "Mobil", icon: Car },

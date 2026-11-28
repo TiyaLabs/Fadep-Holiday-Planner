@@ -153,8 +153,9 @@ export default function ExportPage() {
                       ) : (
                         day.activities.map((activity) => (
                           <div key={activity.id} className="p-3.5 flex gap-4">
-                            <div className="w-16 shrink-0 font-bold text-sm text-[#161B2E] tabular-nums">
+                            <div className="w-28 shrink-0 font-bold text-sm text-[#161B2E] tabular-nums">
                               {activity.time}
+                              {activity.endTime ? ` - ${activity.endTime}` : ""}
                             </div>
                             <div className="space-y-0.5">
                               <p className="font-semibold text-sm text-[#161B2E]">

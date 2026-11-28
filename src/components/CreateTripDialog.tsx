@@ -38,7 +38,7 @@ export function CreateTripDialog({ children }: { children?: React.ReactNode }) {
   const [destination, setDestination] = useState("");
   const [date, setDate] = useState<DateRange | undefined>();
   const [people, setPeople] = useState("2");
-  const [transport, setTransport] = useState("Pesawat");
+  const [transport, setTransport] = useState("Bus");
   const [budget, setBudget] = useState("");
   const addTrip = useTripStore((state) => state.addTrip);
 
@@ -74,7 +74,7 @@ export function CreateTripDialog({ children }: { children?: React.ReactNode }) {
     setDestination("");
     setDate(undefined);
     setPeople("2");
-    setTransport("Pesawat");
+    setTransport("Bus");
     setBudget("");
     setOpen(false);
   };
@@ -174,11 +174,10 @@ export function CreateTripDialog({ children }: { children?: React.ReactNode }) {
                   <SelectValue placeholder="Pilih" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Pesawat">Pesawat</SelectItem>
+                  <SelectItem value="Bus">Bus</SelectItem>
                   <SelectItem value="Kereta">Kereta</SelectItem>
                   <SelectItem value="Kapal">Kapal</SelectItem>
                   <SelectItem value="Mobil">Mobil</SelectItem>
-                  <SelectItem value="Bus">Bus</SelectItem>
                 </SelectContent>
               </Select>
             </div>

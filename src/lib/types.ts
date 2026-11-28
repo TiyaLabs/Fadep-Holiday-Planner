@@ -6,10 +6,14 @@ export interface Expense {
   date: string;
 }
 
+export type ActivityCategory = "wisata" | "kuliner" | "perjalanan" | "penginapan";
+
 export interface Activity {
   id: string;
   title: string;
   time: string;
+  endTime?: string;
+  category?: ActivityCategory;
   description?: string;
   location?: string;
   lat?: number;

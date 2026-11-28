@@ -32,6 +32,7 @@ import {
   type CustomDestination,
   type DayItinerary,
 } from "@/lib/store";
+import { addMinutesToTime } from "@/lib/itinerary-layout";
 import { EmptyTripNotice } from "@/components/EmptyTripNotice";
 import { toast } from "sonner";
 
@@ -160,6 +161,7 @@ export default function DestinationsPage() {
       }
     }
 
+    const startTime = dest.time?.match(/^\d{2}:\d{2}$/) ? dest.time : "10:00";
     const updated = currentItinerary.map((day, idx) => {
       if (idx !== 0) return day;
       const nextActivities = [
@@ -167,7 +169,9 @@ export default function DestinationsPage() {
         {
           id: crypto.randomUUID(),
           title: dest.name,
-          time: dest.time?.match(/^\d{2}:\d{2}$/) ? dest.time : "10:00",
+          time: startTime,
+          endTime: addMinutesToTime(startTime, 90),
+          category: "wisata" as const,
           location: dest.address || dest.name,
           description: dest.notes,
           lat: dest.lat,

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   Plus,
-  Plane,
+  Bus,
   Hotel,
   Ticket,
   FileText,
@@ -47,7 +47,7 @@ export default function BookingsPage() {
   const bookings = activeTrip?.bookings || [];
 
   const [isOpen, setIsOpen] = useState(false);
-  const [type, setType] = useState("Pesawat");
+  const [type, setType] = useState("Bus");
   const [provider, setProvider] = useState("");
   const [code, setCode] = useState("");
   const [price, setPrice] = useState("");
@@ -136,8 +136,8 @@ export default function BookingsPage() {
 
   function getIcon(itemType: string) {
     switch (itemType) {
-      case "Pesawat":
-        return <Plane className="h-5 w-5 text-primary" aria-hidden="true" />;
+      case "Bus":
+        return <Bus className="h-5 w-5 text-primary" aria-hidden="true" />;
       case "Hotel":
         return <Hotel className="h-5 w-5 text-couple-pink" aria-hidden="true" />;
       case "Kereta":
@@ -155,7 +155,7 @@ export default function BookingsPage() {
             Pemesanan &amp; E-Tiket
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Simpan kode booking pesawat, hotel, dan dokumen e-tiket kalian di satu tempat privat.
+            Simpan kode booking bus, hotel, dan dokumen e-tiket kalian di satu tempat privat.
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export default function BookingsPage() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Pesawat">Pesawat</SelectItem>
+                    <SelectItem value="Bus">Bus</SelectItem>
                     <SelectItem value="Kereta">Kereta</SelectItem>
                     <SelectItem value="Hotel">Hotel</SelectItem>
                     <SelectItem value="Tiket Atraksi">Tiket Atraksi</SelectItem>
@@ -199,7 +199,7 @@ export default function BookingsPage() {
                 <Label htmlFor="booking-provider">Penyedia</Label>
                 <Input
                   id="booking-provider"
-                  placeholder="Contoh: Garuda Indonesia, Traveloka"
+                  placeholder="Contoh: Rosalia Indah, Traveloka"
                   value={provider}
                   onChange={(e) => setProvider(e.target.value)}
                   className="h-10 border-input"
@@ -282,7 +282,7 @@ export default function BookingsPage() {
               Belum ada pemesanan tersimpan
             </p>
             <p className="text-sm text-muted-foreground">
-              Catat tiket pesawat, hotel, atau kereta beserta lampiran e-tiketnya di sini.
+              Catat tiket bus, hotel, atau kereta beserta lampiran e-tiketnya di sini.
             </p>
           </div>
         ) : (
